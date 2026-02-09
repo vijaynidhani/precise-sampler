@@ -24,6 +24,14 @@ Example:
 curl "http://localhost:8080/endpoint1?id=1&name=Alex&department=HR&email=alex@example.com"
 ```
 
+## Currency Conversion Endpoint
+GET `/currency/convert` converts between INR, USD, CAD, AUD, AED.
+
+Example:
+```
+curl "http://localhost:8080/currency/convert?amount=100&from=USD&to=INR"
+```
+
 ## Docker
 Build and run the app container:
 ```
