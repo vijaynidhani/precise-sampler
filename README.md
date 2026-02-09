@@ -1,6 +1,6 @@
-# CPC Code Sample
+# Precise Sampler
 
-Spring Boot sample project for CPC.
+Spring Boot sample project for Precise Sampler.
 
 ## Requirements
 - Java 17+
@@ -27,8 +27,8 @@ curl "http://localhost:8080/endpoint1?id=1&name=Alex&department=HR&email=alex@ex
 ## Docker
 Build and run the app container:
 ```
-docker build -t cpc-app .
-docker run --rm -p 8080:8080 cpc-app
+docker build -t precise-sampler-app .
+docker run --rm -p 8080:8080 precise-sampler-app
 ```
 
 Build and run with Nginx reverse proxy:
@@ -39,9 +39,10 @@ docker compose up --build
 Nginx listens on port 8081 and forwards POST requests to the app's GET endpoint.
 
 ## Nginx POST to GET
-JSON body:
+JSON body (PowerShell):
 ```
-curl.exe -X POST "http://localhost:8081/endpoint1" \
-	-H "Content-Type: application/json" \
-	-d "{\"id\":\"1\",\"name\":\"Alex\",\"department\":\"HR\",\"email\":\"alex@example.com\"}"
+$body = '{"id":"1","name":"Alex","department":"HR","email":"alex@example.com"}'
+curl.exe -X POST "http://localhost:8081/endpoint1" `
+  -H "Content-Type: application/json" `
+  -d $body
 ```

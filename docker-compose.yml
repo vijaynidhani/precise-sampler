@@ -3,9 +3,15 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: cpc-app
+    container_name: precise-sampler-app
+    environment:
+      JAVA_TOOL_OPTIONS: "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
     expose:
       - "8080"
+      - "5005"
+    ports:
+      - "8080:8080"
+      - "5005:5005"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/endpoint1"]
       interval: 5s
@@ -16,7 +22,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.nginx
-    container_name: cpc-nginx
+    container_name: precise-sampler-nginx
     depends_on:
       app:
         condition: service_healthy

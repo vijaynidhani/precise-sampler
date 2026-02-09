@@ -1,6 +1,6 @@
-package com.cpc.cpccodesample.controller;
+package com.precise.sampler.controller;
 
-import com.cpc.cpccodesample.model.Employee;
+import com.precise.sampler.model.Employee;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -15,6 +15,6 @@ public class Endpoint1Controller {
             @RequestParam(required = false) String name,
             @RequestParam(required = false) String department,
             @RequestParam(required = false) String email) {
-        return ResponseEntity.ok(new Employee(id, name, department, email));
+        return ResponseEntity.ok(new Employee(id, name+name, department, email));
     }
 }
